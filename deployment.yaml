@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-game
+  labels:
+    app: video-game
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: video-game
+  template:
+    metadata:
+      labels:
+        app: video-game
+    spec:
+      containers:
+        - name: web
+          image: video-game-labs:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http

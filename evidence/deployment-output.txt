@@ -1,0 +1,24 @@
+
+$ kubectl --context lab9 get nodes
+NAME   STATUS   ROLES           AGE   VERSION
+lab9   Ready    control-plane   14d   v1.37.0
+$ kubectl --context lab9 apply -f deployment.yaml -f service.yaml
+deployment.apps/video-game created
+service/video-game created
+$ kubectl --context lab9 rollout status deployment/video-game --timeout=180s
+Waiting for deployment "video-game" rollout to finish: 0 out of 3 new replicas have been updated...
+Waiting for deployment "video-game" rollout to finish: 0 of 3 updated replicas are available...
+Waiting for deployment "video-game" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "video-game" rollout to finish: 2 of 3 updated replicas are available...
+deployment "video-game" successfully rolled out
+$ kubectl --context lab9 get deployment,service,pods -l app=video-game
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/video-game   3/3     3            3           4s
+
+NAME                 TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/video-game   NodePort   10.97.194.228   <none>        3000:30466/TCP   4s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/video-game-7699fdb5cb-8xdmw   1/1     Running   0          4s
+pod/video-game-7699fdb5cb-d967z   1/1     Running   0          4s
+pod/video-game-7699fdb5cb-dqsvx   1/1     Running   0          4s

@@ -1,0 +1,17 @@
+
+$ kubectl --context lab9 get pods -l app=video-game
+NAME                          READY   STATUS    RESTARTS   AGE
+video-game-7699fdb5cb-8xdmw   1/1     Running   0          5s
+video-game-7699fdb5cb-d967z   1/1     Running   0          5s
+video-game-7699fdb5cb-dqsvx   1/1     Running   0          5s
+$ kubectl --context lab9 delete pod video-game-7699fdb5cb-8xdmw
+pod "video-game-7699fdb5cb-8xdmw" deleted from default namespace
+$ kubectl --context lab9 wait --for=condition=Ready pod -l app=video-game --timeout=180s
+pod/video-game-7699fdb5cb-d967z condition met
+pod/video-game-7699fdb5cb-dqsvx condition met
+pod/video-game-7699fdb5cb-vshm8 condition met
+$ kubectl --context lab9 get pods -l app=video-game
+NAME                          READY   STATUS    RESTARTS   AGE
+video-game-7699fdb5cb-d967z   1/1     Running   0          38s
+video-game-7699fdb5cb-dqsvx   1/1     Running   0          38s
+video-game-7699fdb5cb-vshm8   1/1     Running   0          33s
