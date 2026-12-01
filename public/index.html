@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="mn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D-video-game · Лаборатори 8, 9</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #111b28; color: #edf5ff; font: 18px/1.5 'Segoe UI', sans-serif; }
+  main { width: min(660px, calc(100% - 40px)); padding: 40px; background: #192a3e; border: 1px solid #3a526e; border-radius: 20px; }
+  h1 { font-size: 38px; margin: 0 0 8px; } p { color: #bbcee2; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  input { display: block; width: 100%; padding: 12px; margin-top: 8px; background: #102033; border: 1px solid #57718e; border-radius: 8px; color: white; font: inherit; }
+  button { grid-column: 1/-1; padding: 12px; border: 0; border-radius: 8px; background: #9dc6ff; color: #102033; font: 600 18px 'Segoe UI', sans-serif; cursor: pointer; }
+  output { display: block; margin-top: 18px; font-size: 30px; color: #85e6bd; }
+  footer { margin-top: 26px; padding-top: 18px; border-top: 1px solid #3a526e; color: #bbcee2; font-size: 15px; overflow-wrap: anywhere; }
+</style>
+<main>
+  <h1>2D-video-game</h1>
+  <p>Хоёр тооны нийлбэр · Docker ба Kubernetes</p>
+  <form id="sum-form">
+    <label>Эхний тоо<input id="a" type="number" step="any" value="12" required></label>
+    <label>Хоёр дахь тоо<input id="b" type="number" step="any" value="8" required></label>
+    <button>Нийлбэр олох</button>
+  </form>
+  <output id="result" aria-live="polite"></output>
+  <footer id="server">Серверийг шалгаж байна…</footer>
+</main>
+<script>
+  const form = document.querySelector('#sum-form');
+  const result = document.querySelector('#result');
+  const server = document.querySelector('#server');
+  async function calculate(event) {
+    event?.preventDefault();
+    const params = new URLSearchParams({ a: document.querySelector('#a').value, b: document.querySelector('#b').value });
+    try {
+      const response = await fetch('/api/sum?' + params);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      result.textContent = `${data.a} + ${data.b} = ${data.result}`;
+      server.textContent = `Сервер ажиллаж байна · Hostname ${data.hostname} · Порт 3000`;
+    } catch (error) { result.textContent = error.message; }
+  }
+  form.addEventListener('submit', calculate);
+  calculate();
+</script>
+</html>

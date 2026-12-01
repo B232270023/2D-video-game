@@ -1,0 +1,49 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 192B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/node:24-alpine
+#2 DONE 2.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 114B 0.0s done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 172.67kB 0.1s done
+#4 DONE 0.1s
+
+#5 [1/5] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#5 resolve docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 0.1s done
+#5 DONE 0.1s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY package.json package-lock.json ./
+#7 DONE 0.1s
+
+#8 [4/5] RUN npm ci --omit=dev
+#8 4.903 
+#8 4.903 up to date, audited 1 package in 3s
+#8 4.911 
+#8 4.911 found 0 vulnerabilities
+#8 DONE 5.1s
+
+#9 [5/5] COPY . .
+#9 DONE 0.1s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 0.6s done
+#10 exporting manifest sha256:0ecd1d63a1bdf8bf88a78c3fe0573ffaa4ca5791d78210400d4cf86794538a97 0.0s done
+#10 exporting config sha256:cb0ada0a50aae61f24f11612607eb8545083d48562a13797e71c2024f6ea5215 0.0s done
+#10 exporting attestation manifest sha256:0f0097d87a2a42d8350d39392b1a7d945224c5edb609e317e82758fe3827f68d
+#10 exporting attestation manifest sha256:0f0097d87a2a42d8350d39392b1a7d945224c5edb609e317e82758fe3827f68d 0.0s done
+#10 exporting manifest list sha256:cff33e64e86c34bfccca38c8a98f8f5ec20af10509ae20d76010d54841043dc1 0.0s done
+#10 naming to docker.io/library/video-game-labs:1.0 done
+#10 unpacking to docker.io/library/video-game-labs:1.0
+#10 unpacking to docker.io/library/video-game-labs:1.0 0.4s done
+#10 DONE 1.3s
