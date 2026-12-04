@@ -1,4 +1,4 @@
-name: Lab 7 CI
+name: Lab 10 - Automated tests
 
 on: [push, pull_request]
 
@@ -21,4 +21,11 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
 
       - name: Run tests
-        run: python -m pytest -v
+        run: python -m pytest -v --junitxml=test-results/pytest.xml
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-results
+          path: test-results/pytest.xml

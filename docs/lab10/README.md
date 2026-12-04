@@ -24,3 +24,7 @@ Arrange-Act-Assert бүтэцтэй хоёр хэвийн тест: 100 + 25 = 1
 
 Шинэ 5 тестийн функц параметрүүдтэйгээ 7 шалгалт; өмнөх 4-тэй нийлээд 11 шалгалт амжилттай. Бодит гаралт: local-pass.txt. Команд: `python -B -m pytest -v -p no:cacheprovider`.
 
+## 7. CI-д холбох
+
+GitHub Actions push/pull_request бүрд Python 3.12 дээр Pytest ажиллуулахаар тохируулав. JUnit XML тайланг pytest-results artifact болгон хадгална. Энэ ажил local commit хүрээнд; GitHub руу push болон remote CI ажиллуулалт хийгээгүй.
+
