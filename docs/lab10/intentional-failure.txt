@@ -1,0 +1,87 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\User\Documents\2D-video-game\.venv\Scripts\python.exe
+rootdir: C:\Users\User\Documents\2D-video-game
+collecting ... collected 11 items
+
+tests/test_game_logic.py::test_add_gold_increases_balance FAILED         [  9%]
+tests/test_game_logic.py::test_zero_reward_keeps_balance PASSED          [ 18%]
+tests/test_game_logic.py::test_negative_values_raise_error[-1-25] PASSED [ 27%]
+tests/test_game_logic.py::test_negative_values_raise_error[100--1] PASSED [ 36%]
+tests/test_lab10.py::test_normal_enemy_reward FAILED                     [ 45%]
+tests/test_lab10.py::test_first_enemy_reward FAILED                      [ 54%]
+tests/test_lab10.py::test_edge_zero_and_large_values[zero-balance-and-reward] PASSED [ 63%]
+tests/test_lab10.py::test_edge_zero_and_large_values[very-large-values] FAILED [ 72%]
+tests/test_lab10.py::test_edge_negative_values[negative-balance] PASSED  [ 81%]
+tests/test_lab10.py::test_edge_negative_values[negative-reward] PASSED   [ 90%]
+tests/test_lab10.py::test_enemy_reward_uses_mock_provider FAILED         [100%]
+
+================================== FAILURES ===================================
+_______________________ test_add_gold_increases_balance _______________________
+
+>   ???
+E   assert 75 == 125
+E    +  where 75 = add_gold(100, 25)
+
+C:\Users\User\OneDrive - Mongolian University of Science and Technology\Documents\University\csa316\2D-video-game\tests\test_game_logic.py:7: AssertionError
+__________________________ test_normal_enemy_reward ___________________________
+
+    def test_normal_enemy_reward():
+        # Arrange
+        current_gold, reward = 100, 25
+        # Act
+        result = add_gold(current_gold, reward)
+        # Assert
+>       assert result == 125
+E       assert 75 == 125
+
+tests\test_lab10.py:16: AssertionError
+___________________________ test_first_enemy_reward ___________________________
+
+    def test_first_enemy_reward():
+        # Arrange
+        current_gold, reward = 0, 50
+        # Act
+        result = add_gold(current_gold, reward)
+        # Assert
+>       assert result == 50
+E       assert -50 == 50
+
+tests\test_lab10.py:25: AssertionError
+_____________ test_edge_zero_and_large_values[very-large-values] ______________
+
+current_gold = 1000000000000000000, reward = 1000000000000000000
+expected = 2000000000000000000
+
+    @pytest.mark.parametrize(
+        "current_gold,reward,expected",
+        [(0, 0, 0), (10**18, 10**18, 2 * 10**18)],
+        ids=["zero-balance-and-reward", "very-large-values"],
+    )
+    def test_edge_zero_and_large_values(current_gold, reward, expected):
+        # Arrange: \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044d\u044d\u0440 \u0445\u0438\u043b\u0438\u0439\u043d \u04e9\u0433\u04e9\u0433\u0434\u043b\u0438\u0439\u0433 \u0431\u044d\u043b\u0434\u0441\u044d\u043d.
+        # Act
+        result = add_gold(current_gold, reward)
+        # Assert
+>       assert result == expected
+E       assert 0 == 2000000000000000000
+
+tests\test_lab10.py:38: AssertionError
+____________________ test_enemy_reward_uses_mock_provider _____________________
+
+    def test_enemy_reward_uses_mock_provider():
+        # Arrange: API/\u04e9\u0433\u04e9\u0433\u0434\u043b\u0438\u0439\u043d \u0441\u0430\u043d\u0433\u0438\u0439\u043d \u043e\u0440\u043e\u043d\u0434 mock \u0430\u0448\u0438\u0433\u043b\u0430\u043d\u0430.
+        reward_provider = Mock(return_value=25)
+        # Act
+        result = award_enemy_gold(100, "goblin-01", reward_provider)
+        # Assert
+>       assert result == 125
+E       assert 75 == 125
+
+tests\test_lab10.py:58: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_game_logic.py::test_add_gold_increases_balance - assert 75 ...
+FAILED tests/test_lab10.py::test_normal_enemy_reward - assert 75 == 125
+FAILED tests/test_lab10.py::test_first_enemy_reward - assert -50 == 50
+FAILED tests/test_lab10.py::test_edge_zero_and_large_values[very-large-values]
+FAILED tests/test_lab10.py::test_enemy_reward_uses_mock_provider - assert 75 ...
+========================= 5 failed, 6 passed in 0.15s =========================

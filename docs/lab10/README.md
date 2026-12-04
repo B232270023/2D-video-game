@@ -28,3 +28,7 @@ Arrange-Act-Assert бүтэцтэй хоёр хэвийн тест: 100 + 25 = 1
 
 GitHub Actions push/pull_request бүрд Python 3.12 дээр Pytest ажиллуулахаар тохируулав. JUnit XML тайланг pytest-results artifact болгон хадгална. Энэ ажил local commit хүрээнд; GitHub руу push болон remote CI ажиллуулалт хийгээгүй.
 
+
+## 8. Санаатай алдааг илрүүлэх
+
+Нэмэх үйлдлийг хасах болгон түр өөрчилж, локал тест унасныг intentional-failure.txt-д хадгалав. Энэ commit сургалтын зориулалттай алдаатай хувилбар. Remote CI дээрх улаан төлөвийг баталгаажуулаагүй.
