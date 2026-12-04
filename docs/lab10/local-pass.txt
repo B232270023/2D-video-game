@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\User\OneDrive - Mongolian University of Science and Technology\Documents\University\csa316\2D-video-game\.venv\Scripts\python.exe
+rootdir: C:\Users\User\OneDrive - Mongolian University of Science and Technology\Documents\University\csa316\2D-video-game
+collecting ... collected 11 items
+
+tests/test_game_logic.py::test_add_gold_increases_balance PASSED         [  9%]
+tests/test_game_logic.py::test_zero_reward_keeps_balance PASSED          [ 18%]
+tests/test_game_logic.py::test_negative_values_raise_error[-1-25] PASSED [ 27%]
+tests/test_game_logic.py::test_negative_values_raise_error[100--1] PASSED [ 36%]
+tests/test_lab10.py::test_normal_enemy_reward PASSED                     [ 45%]
+tests/test_lab10.py::test_first_enemy_reward PASSED                      [ 54%]
+tests/test_lab10.py::test_edge_zero_and_large_values[zero-balance-and-reward] PASSED [ 63%]
+tests/test_lab10.py::test_edge_zero_and_large_values[very-large-values] PASSED [ 72%]
+tests/test_lab10.py::test_edge_negative_values[negative-balance] PASSED  [ 81%]
+tests/test_lab10.py::test_edge_negative_values[negative-reward] PASSED   [ 90%]
+tests/test_lab10.py::test_enemy_reward_uses_mock_provider PASSED         [100%]
+
+============================= 11 passed in 0.12s ==============================
