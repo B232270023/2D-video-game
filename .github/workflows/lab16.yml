@@ -1,4 +1,4 @@
-name: Lab 16 CI and demo
+name: Lab 16 CI/CD and demo
 
 on: [push, pull_request, workflow_dispatch]
 
@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,6 +32,28 @@ jobs:
         run: |
           curl --retry 10 --retry-all-errors --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:3000/health
           node lab-tools/lab16-smoke.cjs
+      - name: Deploy the tested image to Kubernetes
+        run: |
+          kind create cluster --name lab16 --wait 120s
+          kind load docker-image video-game-labs:1.0 --name lab16
+          kubectl apply -f deployment.yaml -f service.yaml
+          kubectl rollout status deployment/video-game --timeout=120s
+          kubectl get deployment/video-game
+          kubectl get pods -l app=video-game
+      - name: Verify HTTP responses through the Kubernetes Service
+        run: |
+          kubectl port-forward service/video-game 3016:3000 > "$RUNNER_TEMP/lab16-port-forward.log" 2>&1 &
+          forward_pid=$!
+          trap 'kill "$forward_pid" 2>/dev/null || true' EXIT
+          if ! curl --retry 10 --retry-all-errors --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:3016/health; then
+            cat "$RUNNER_TEMP/lab16-port-forward.log"
+            exit 1
+          fi
+          node lab-tools/lab16-smoke.cjs http://127.0.0.1:3016
+          printf '### Lab 16 pipeline passed\n\n- Jest and Pytest\n- Docker Compose build and six HTTP checks\n- Kubernetes rollout and the same six checks through its Service\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: Clean up the Kubernetes demo cluster
+        if: always()
+        run: kind delete cluster --name lab16
       - name: Show logs and stop the demo
         if: always()
         run: |
