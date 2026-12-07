@@ -18,9 +18,9 @@
 
 Docker дээр ассаны дараа браузер нээгээд 12 ба 8 оруулъя. Үр дүн нь 20 гарч байна. Одоо буруу утгыг API руу шууд явуулъя. Сервер HTTP 400 болон ойлгомжтой алдаа буцааж байна. `/health` дээр төлөв нь `ok` бөгөөд hostname нь хүсэлтийг аль контейнер авсныг харуулна. Dockerfile нь аппыг ижил Node.js орчинд бүтээж, Compose нь түүнийг нэг командаар асаана.
 
-### 3:00–4:35 · CI ба контейнерийн шалгалт
+### 3:00–4:35 · CI/CD ба Kubernetes deploy
 
-GitHub Actions дээр push болон pull request-ээр CI ажиллана. Эхлээд Jest, дараа нь Pytest ажиллуулна. Дараа нь Docker image build хийгээд контейнер асааж, нүүр хуудас, health endpoint, зөв нийлбэр, буруу оролтын хариуг HTTP-ээр шалгана. Unit test функцийн логикийг, HTTP тест ажиллаж буй аппын бүх давхаргыг хамарна. Repo-д буй Лаб 9-ийн нотолгоонд deployment, readiness болон Pod солигдсон self-healing шалгалт бас бий.
+GitHub Actions дээр push болон pull request-ээр CI ажиллана. Эхлээд Jest, дараа нь Pytest ажиллуулна. Дараа нь Docker image build хийгээд контейнер асааж, нүүр хуудас, health endpoint, зөв нийлбэр, буруу оролтын хариуг HTTP-ээр шалгана. Unit test функцийн логикийг, HTTP тест ажиллаж буй аппын бүх давхаргыг хамарна. Дараа нь шалгасан Docker image-ийг түр Kubernetes кластерт deploy хийнэ. Гурван Pod бэлэн болсны дараа Kubernetes Service-ээр дамжуулж ижил HTTP шалгалтуудыг давтана.
 
 ### 4:35–5:35 · AI ашигласан жишээ
 
@@ -43,21 +43,21 @@ docker compose -p lab16 run -d --name lab16-video-game-demo -p 127.0.0.1:3016:30
 | --- | --- | --- |
 | 1 | Браузер дээр 12 ба 8 оруулаад **Нийлбэр олох** дарна | 20 гарна |
 | 2 | `/health` болон `/api/sum?a=abc&b=8`-г нээнэ | `ok` ба hostname, дараа нь буруу оролтын JSON алдаа |
-| 3 | GitHub → Actions → **Lab 16 CI and demo** → хамгийн сүүлийн ногоон run | Jest, Pytest, Docker build, HTTP шалгалтууд харагдана |
+| 3 | GitHub → Actions → **Lab 16 CI/CD and demo** → хамгийн сүүлийн ногоон run | Jest, Pytest, Docker build, Kubernetes rollout болон HTTP шалгалтууд харагдана |
 | 4 | `lab-tools/lab16-smoke.cjs`-ийг нээнэ | AI ашиглан бэлдсэн 6 HTTP тохиолдол, timeout болон алдаа гарвал CI унах нөхцөл |
 | 5 | Хугацаа байвал Лаб 9-ийн screenshot-ийг нээнэ | Kubernetes дээр Pod солигдсоныг өмнөх бодит туршилтаар харуулна |
 
-**Амьд push шаардвал:** `labs-16`-аас тусдаа demo branch гаргаж тэмдэглэлийн нэг мөрийг өөрчлөөд commit, push хийнэ. Шинэ run ажиллаж байх хооронд өмнөх ногоон run-ийн алхмуудыг үзүүлнэ. CI нь түр runner дээр Docker контейнер ажиллуулдаг. Kubernetes demo-ийн команд, нотолгоо нь [Лаб 8–9-ийн тайланд](../../LAB8-9.md) тусдаа байгаа.
+**Амьд push шаардвал:** `labs-16`-аас тусдаа demo branch гаргаж тэмдэглэлийн нэг мөрийг өөрчлөөд commit, push хийнэ. Шинэ run ажиллаж байх хооронд өмнөх ногоон run-ийн алхмуудыг үзүүлнэ. Pipeline нь түр runner дээр Docker контейнер асааж, дараа нь kind Kubernetes кластерт deploy хийнэ. Локал Kubernetes demo-ийн команд, нотолгоо нь [Лаб 8–9-ийн тайланд](../../LAB8-9.md) тусдаа байгаа.
 
 ## Асуулт, хариулт
 
 1. **Яагаад тооцооллыг серверээс салгасан бэ?** `sum.js` нь HTTP, порт, Docker-оос хамаарахгүй. Үүнийг unit test-ээр хурдан шалгаад, сервер болон контейнерийн холболтыг HTTP шалгалтаар батална.
-2. **Ногоон CI ямар баталгаа өгч байна вэ?** Тухайн commit-ийн Jest болон Pytest, Docker build, контейнерийн сонгосон HTTP нөхцөлүүд тэнцсэнийг харуулна. Unity build болон нийтийн орчинд deploy хийх нь энэ workflow-ийн хамрах хүрээнээс тусдаа.
+2. **Ногоон CI ямар баталгаа өгч байна вэ?** Тухайн commit-ийн Jest, Pytest, Docker build, Kubernetes rollout болон HTTP шалгалтууд тэнцсэнийг харуулна. Энэ демо нь түр Kubernetes орчинд Node.js жишиг аппыг deploy хийдэг.
 3. **AI-ийн кодыг яаж хянасан бэ?** Health check-ээр хязгаарлахад тооцооны алдаа баригдахгүйг олж, зөв нийлбэр, буруу, дутуу, тоон хязгаараас давсан оролтыг нэмсэн. Дараа нь жинхэнэ HTTP хариу дээр статус болон утгыг шалгасан.
 
 ## Нотолгоо
 
-- [Lab 16 CI ажиллалт](https://github.com/B232270023/2D-video-game/actions/workflows/lab16.yml)
+- [Lab 16 CI/CD ажиллалт](https://github.com/B232270023/2D-video-game/actions/workflows/lab16.yml)
 - [HTTP шалгалтын код](../../lab-tools/lab16-smoke.cjs)
 - [Лаб 8-ын ажиллаж буй апп](../../screenshots/lab8-app.png)
 - [Лаб 9-ийн Kubernetes self-healing](../../screenshots/lab9-self-healing.png)
