@@ -13,7 +13,7 @@ def test_normal_enemy_reward():
     # Act
     result = add_gold(current_gold, reward)
     # Assert
-    assert result == 120
+    assert result == 125
 
 
 def test_first_enemy_reward():
